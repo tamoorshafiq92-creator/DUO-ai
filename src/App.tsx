@@ -310,7 +310,7 @@ export default function App() {
             <span className="breadcrumb">Workspace</span><span className="crumb-slash">/</span><strong>Conversation</strong>
           </div>
           <div className="topbar-right">
-            <div className="mode-pill"><span className="status-dot" /> DEMO MODE</div>
+            <div className="mode-pill"><span className="status-dot" /> LIVE AI</div>
             <button className="icon-button" onClick={handleSignOut} aria-label="Sign out"><LogOut size={17} /></button>
           </div>
         </header>
