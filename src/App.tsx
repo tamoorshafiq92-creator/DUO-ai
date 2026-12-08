@@ -1,6 +1,6 @@
-import { FormEvent, useMemo, useState } from 'react'
-import { Activity, ArrowUp, Bot, ChevronDown, CircleHelp, Command, Menu, MessageSquarePlus, MoreHorizontal, PanelLeftClose, Plus, Settings2, Sparkles, SquarePen, X } from 'lucide-react'
-import { isSupabaseConfigured } from './lib/supabase'
+import { useMemo, useState } from 'react'
+import type { FormEvent } from 'react'
+import { Activity, ArrowUp, Bot, CircleHelp, Command, Menu, MessageSquarePlus, MoreHorizontal, PanelLeftClose, Plus, Settings2, Sparkles, X } from 'lucide-react'
 
 type Agent = 'Alex' | 'Nova'
 type Message = { id: string; role: 'user' | 'agent'; agent?: Agent; content: string; time: string }
@@ -39,12 +39,6 @@ export default function App() {
     () => conversations.find((conversation) => conversation.id === activeId) ?? conversations[0],
     [activeId, conversations],
   )
-
-  function updateMessages(nextMessages: Message[]) {
-    setConversations((current) => current.map((conversation) =>
-      conversation.id === activeId ? { ...conversation, messages: nextMessages } : conversation,
-    ))
-  }
 
   function createConversation() {
     const id = crypto.randomUUID()
