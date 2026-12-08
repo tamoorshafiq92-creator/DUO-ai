@@ -3,7 +3,7 @@ import type { FormEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import {
   Activity, ArrowUp, Bot, Command, LogOut, Menu, MessageSquarePlus,
-  PanelLeftClose, Settings2, Sparkles, X,
+  PanelLeftClose, Plus, Settings2, Sparkles, X,
 } from 'lucide-react'
 import { isSupabaseConfigured, supabase } from './lib/supabase'
 
