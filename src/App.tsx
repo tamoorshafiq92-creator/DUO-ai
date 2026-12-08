@@ -26,7 +26,7 @@ function timeLabel(value: string) {
   return new Date(value).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
 }
 
-export default function App() {\n  const client = supabase
+export default function App() {
   const [session, setSession] = useState<Session | null>(null)
   const [authMode, setAuthMode] = useState<'signin' | 'signup'>('signup')
   const [email, setEmail] = useState('')
