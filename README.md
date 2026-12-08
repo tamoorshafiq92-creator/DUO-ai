@@ -1,39 +1,31 @@
-# DUO — Two AI Minds, One Conversation
+# DUO
 
-DUO is a mobile-first workspace where two distinct AI agents, Alex and Nova, respond in the same conversation.
+DUO is a two-agent chat workspace: Alex focuses on logic and strategy; Nova focuses on creative alternatives.
 
 ## Current milestone
 
-The first frontend scaffold is a **demo-mode UI**. Alex and Nova return clearly labelled sample responses so the interface can be explored without an OpenAI API key. Demo messages currently live in React state and are not yet saved to a database.
+- React + Vite + TypeScript frontend
+- Supabase email/password authentication
+- Conversations and messages stored in Supabase
+- A server-side `duo-chat` Edge Function saves clearly labelled demo replies from Alex and Nova
+- The OpenAI API key is not required for this demo milestone
 
-## Stack
+## Local setup
 
-- React + TypeScript + Vite
-- Supabase Auth and Database (integration is the next milestone)
-- OpenAI through secure Supabase Edge Functions (planned; never expose a secret API key in browser code)
-- Netlify deployment (planned)
+1. Install dependencies with `npm install`.
+2. Copy `.env.example` to `.env`.
+3. Set `VITE_SUPABASE_URL` to the Supabase project URL.
+4. Set `VITE_SUPABASE_ANON_KEY` to the project's publishable/anon key.
+5. Run `npm run dev`.
 
-## Run locally
+Never put a Supabase service-role key or an OpenAI API key in a `VITE_*` variable or browser code.
 
-1. Install Node.js 20 or later.
-2. Run `npm install`.
-3. Copy `.env.example` to `.env.local` when Supabase credentials are ready.
-4. Run `npm run dev`.
-5. Run `npm run build` to verify a production build.
+## Backend
 
-## Environment variables
+The signup trigger creates the user's profile, Alex, Nova, and starter conversations. The tracked migration `duo_allow_owner_conversation_creation` adds a user-scoped policy for creating additional conversations.
 
-- `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_ANON_KEY`
+The Edge Function validates the signed-in user and conversation ownership before writing agent messages with server privileges. Its current replies are placeholders, not real AI output. The next AI milestone will connect OpenAI from the server only.
 
-Only the public anon key belongs in the browser. Never add a Supabase service-role key or OpenAI secret key to frontend environment variables.
+## Authentication
 
-## Roadmap
-
-1. Finish the demo UI and verify the production build.
-2. Connect Supabase authentication and persist conversations/messages using the existing project schema.
-3. Add secure OpenAI calls through Supabase Edge Functions.
-4. Add conversation history and reliable loading/error states.
-5. Deploy the app to Netlify.
-
-Future features: pause/resume and agent debate, activity feed and notifications, scheduled discussions, and long-term memory.
+Supabase email confirmation is enabled. Set the Supabase Auth Site URL and allowed redirect URLs to the deployed app URL before production signup testing.
