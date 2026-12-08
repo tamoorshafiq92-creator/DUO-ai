@@ -56,7 +56,7 @@ Deno.serve(async (req: Request) => {
 
   const { data: latestMessage, error: messageError } = await admin
     .from("messages")
-    .select("content")
+    .select("content,created_at")
     .eq("conversation_id", conversation.id)
     .eq("user_id", user.id)
     .eq("sender", "owner")
@@ -65,6 +65,17 @@ Deno.serve(async (req: Request) => {
     .maybeSingle();
 
   if (messageError || !latestMessage) return json({ error: "No user message found" }, 400);
+
+  const { data: existingReplies, error: existingError } = await admin
+    .from("messages")
+    .select("id,sender,content,created_at")
+    .eq("conversation_id", conversation.id)
+    .eq("user_id", user.id)
+    .in("sender", ["alex", "nova"])
+    .gte("created_at", latestMessage.created_at);
+
+  if (existingError) return json({ error: "Could not check existing replies" }, 500);
+  if (existingReplies && existingReplies.length > 0) return json({ replies: existingReplies, reused: true });
 
   const alexReply = "DEMO MODE: Alex received your message. The real analytical assistant will be enabled when the OpenAI connection is configured.";
   const novaReply = "DEMO MODE: Nova received your message. The real creative assistant will be enabled when the OpenAI connection is configured.";
