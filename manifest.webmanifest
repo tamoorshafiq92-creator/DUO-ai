@@ -1,0 +1,19 @@
+{
+  "name": "DUO - Two AI Minds",
+  "short_name": "DUO",
+  "description": "Two AI minds, one conversation.",
+  "start_url": "/DUO-ai/",
+  "scope": "/DUO-ai/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "icons": [
+    {
+      "src": "/DUO-ai/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

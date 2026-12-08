@@ -8,3 +8,11 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     <App />
   </React.StrictMode>,
 )
+
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/DUO-ai/sw.js', { scope: '/DUO-ai/' })
+      .catch((error) => console.error('DUO offline support could not be enabled:', error));
+  });
+}

@@ -58,3 +58,46 @@ h1{font:600 clamp(29px,4vw,42px) 'Space Grotesk',sans-serif;letter-spacing:-1.6p
 .chat-error{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:780px;margin:0 auto 10px}
 .chat-error button{border:0;background:transparent;color:inherit;display:grid;place-items:center}
 @media(max-width:700px){.auth-card{padding:25px 21px}.auth-card h1{font-size:27px}.chat-error{width:calc(100% - 30px)}}
+
+
+/* DUO monochrome refresh */
+:root{color-scheme:dark;background:#080808;color:#f5f5f5}
+html,body,#root{background:#080808!important;color:#f5f5f5}
+body,.app-shell{background:#080808!important}
+.sidebar{background:#0d0d0d!important;border-color:#292929!important}
+.brand-mark{background:#f5f5f5!important;color:#080808!important;box-shadow:none!important}
+.brand-name span,.topbar-left strong{color:#fff!important}
+.icon-button{color:#bdbdbd!important}.icon-button:hover{background:#242424!important;color:#fff!important}
+.new-chat-button{background:#f1f1f1!important;color:#080808!important;border-color:#f1f1f1!important}
+.new-chat-button:hover{background:#fff!important}.new-chat-button kbd{background:#d8d8d8!important;color:#111!important}
+.sidebar-label,.nav-item,.conversation-item{color:#a4a4a4!important}
+.nav-item.active,.conversation-item.selected{background:#242424!important;color:#fff!important}
+.nav-item:hover,.conversation-item:hover{background:#1b1b1b!important;color:#fff!important}
+.profile-card,.topbar,.messages{border-color:#292929!important}
+.mode-pill{background:#202020!important;border-color:#383838!important;color:#eee!important}
+.status-dot{background:#eee!important;box-shadow:0 0 8px #eee!important}
+.info-banner{background:#171717!important;border-color:#424242!important;color:#ddd!important}
+.chat-heading h1{color:#fff!important}.chat-heading h1 span{-webkit-text-fill-color:#fff!important;background:none!important}
+.eyebrow,.chat-heading>p{color:#aaa!important}.agent-legend{color:#eee!important}.legend-divider{background:#444!important}
+.alex-avatar,.nova-avatar{background:#242424!important;color:#fff!important;border-color:#555!important}
+.message-meta strong{color:#eee!important}.message-meta>span,.message-meta time{color:#929292!important}
+.message-content p{color:#e0e0e0!important}.user-message{background:#242424!important;border-color:#454545!important}
+.user-meta strong{color:#fff!important}.thinking-row{color:#bbb!important}
+.thinking-dot{background:#eee!important;box-shadow:0 0 10px #aaa!important}
+.composer{background:#111!important;border-color:#444!important;box-shadow:0 12px 45px #000!important}
+.composer:focus-within{border-color:#aaa!important;box-shadow:0 0 0 3px #ffffff12!important}
+.composer textarea{color:#fff!important}.composer textarea::placeholder{color:#777!important}
+.composer-footer>span,.composer-note{color:#888!important}
+.send-button{background:#f2f2f2!important;color:#080808!important}.send-button:disabled{background:#444!important;color:#999!important}
+.auth-screen{background:#080808!important}.auth-card{background:#111!important;border-color:#383838!important;box-shadow:0 24px 80px #000!important}
+.auth-brand>span span,.auth-kicker{color:#ddd!important}.auth-card h1{color:#fff!important}.auth-description{color:#aaa!important}
+.auth-tabs{background:#1a1a1a!important}.auth-tabs button{color:#aaa!important}
+.auth-tabs button.selected{background:#eee!important;color:#080808!important}
+.auth-form label{color:#ccc!important}.auth-form input{background:#090909!important;border-color:#444!important;color:#fff!important}
+.auth-form input:focus{border-color:#ddd!important;box-shadow:0 0 0 3px #ffffff18!important}
+.auth-submit{background:#f2f2f2!important;color:#080808!important}
+.auth-error,.chat-error{background:#241515!important;border-color:#744!important;color:#ffbaba!important}
+.auth-notice{background:#151515!important;border-color:#555!important;color:#eee!important}
+.setup-note{background:#1b1b1b!important;border-color:#555!important;color:#ddd!important}
+.empty-state{color:#888!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
