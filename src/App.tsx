@@ -44,9 +44,9 @@ export default function App() {\n  const client = supabase
   const [chatError, setChatError] = useState('')
 
   useEffect(() => {
-    if (!supabase) return
-    supabase.auth.getSession().then(({ data }) => setSession(data.session))
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+    if (!client) return
+    client.auth.getSession().then(({ data }) => setSession(data.session))
+    const { data: { subscription } } = client.auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession)
       setAuthError('')
     })
@@ -54,7 +54,7 @@ export default function App() {\n  const client = supabase
   }, [])
 
   useEffect(() => {
-    if (!supabase || !session?.user.id) {
+    if (!client || !session?.user.id) {
       setConversations([])
       setMessages([])
       setActiveId('')
@@ -64,7 +64,7 @@ export default function App() {\n  const client = supabase
     let cancelled = false
     const loadConversations = async () => {
       setLoading(true)
-      const { data, error } = await supabase
+      const { data, error } = await client
         .from('conversations')
         .select('id,title,kind,agent_id,created_at')
         .order('created_at', { ascending: true })
@@ -78,7 +78,7 @@ export default function App() {\n  const client = supabase
 
       let rows = (data ?? []) as Conversation[]
       if (rows.length === 0) {
-        const { data: created, error: createError } = await supabase
+        const { data: created, error: createError } = await client
           .from('conversations')
           .insert({ user_id: session.user.id, kind: 'group', title: 'Group Chat' })
           .select('id,title,kind,agent_id,created_at')
@@ -108,13 +108,13 @@ export default function App() {\n  const client = supabase
   )
 
   useEffect(() => {
-    if (!supabase || !activeId) {
+    if (!client || !activeId) {
       setMessages([])
       return
     }
     let cancelled = false
     const loadMessages = async () => {
-      const { data, error } = await supabase
+      const { data, error } = await client
         .from('messages')
         .select('id,sender,content,created_at')
         .eq('conversation_id', activeId)
@@ -132,17 +132,17 @@ export default function App() {\n  const client = supabase
 
   async function handleAuth(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!supabase) return
+    if (!client) return
     setAuthBusy(true)
     setAuthError('')
     setNotice('')
     const result = authMode === 'signup'
-      ? await supabase.auth.signUp({
+      ? await client.auth.signUp({
           email: email.trim(),
           password,
           options: { data: { display_name: email.trim().split('@')[0] } },
         })
-      : await supabase.auth.signInWithPassword({ email: email.trim(), password })
+      : await client.auth.signInWithPassword({ email: email.trim(), password })
 
     setAuthBusy(false)
     if (result.error) {
@@ -157,8 +157,8 @@ export default function App() {\n  const client = supabase
   }
 
   async function handleSignOut() {
-    if (!supabase) return
-    await supabase.auth.signOut()
+    if (!client) return
+    await client.auth.signOut()
     setSession(null)
     setConversations([])
     setMessages([])
@@ -166,9 +166,9 @@ export default function App() {\n  const client = supabase
   }
 
   async function createConversation() {
-    if (!supabase || !session) return
+    if (!client || !session) return
     setChatError('')
-    const { data, error } = await supabase
+    const { data, error } = await client
       .from('conversations')
       .insert({ user_id: session.user.id, kind: 'group', title: 'New conversation' })
       .select('id,title,kind,agent_id,created_at')
@@ -185,13 +185,13 @@ export default function App() {\n  const client = supabase
 
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!supabase || !session || !activeConversation || !draft.trim() || isThinking) return
+    if (!client || !session || !activeConversation || !draft.trim() || isThinking) return
     const content = draft.trim()
     setDraft('')
     setChatError('')
     setIsThinking(true)
 
-    const { error: insertError } = await supabase.from('messages').insert({
+    const { error: insertError } = await client.from('messages').insert({
       user_id: session.user.id,
       conversation_id: activeConversation.id,
       sender: 'owner',
@@ -207,11 +207,11 @@ export default function App() {\n  const client = supabase
       return
     }
 
-    const { error: functionError } = await supabase.functions.invoke('duo-chat', {
+    const { error: functionError } = await client.functions.invoke('duo-chat', {
       body: { conversationId: activeConversation.id },
     })
 
-    const { data, error: reloadError } = await supabase
+    const { data, error: reloadError } = await client
       .from('messages')
       .select('id,sender,content,created_at')
       .eq('conversation_id', activeConversation.id)
@@ -226,7 +226,7 @@ export default function App() {\n  const client = supabase
     setIsThinking(false)
   }
 
-  if (!isSupabaseConfigured || !supabase) {
+  if (!isSupabaseConfigured || !client) {
     return (
       <div className="auth-screen">
         <div className="auth-card">
