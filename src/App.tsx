@@ -27,6 +27,7 @@ function timeLabel(value: string) {
 }
 
 export default function App() {
+  const client = supabase
   const [session, setSession] = useState<Session | null>(null)
   const [authMode, setAuthMode] = useState<'signin' | 'signup'>('signup')
   const [email, setEmail] = useState('')
